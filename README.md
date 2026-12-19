@@ -1,4 +1,4 @@
-# ⚙️ Machine Failure Early Warning System
+#  Machine Failure Early Warning System
 
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![XGBoost](https://img.shields.io/badge/model-XGBoost-orange) ![SHAP](https://img.shields.io/badge/XAI-SHAP-purple) ![Streamlit](https://img.shields.io/badge/app-Streamlit-red) ![License](https://img.shields.io/badge/license-MIT-green)
 
