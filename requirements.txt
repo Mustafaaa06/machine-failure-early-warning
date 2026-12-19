@@ -1,0 +1,15 @@
+# Exact versions used to train the saved model and to run the notebook/app (Python 3.11+ required by pandas 3).
+# The saved .joblib must be loaded with the same scikit-learn / xgboost versions it was created with.
+pandas==3.0.5
+numpy==2.5.3
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+xgboost==3.4.1
+shap==0.54.1
+streamlit==1.68.0
+joblib==1.6.0
+# to run the notebook / tests
+notebook
+ipykernel
+pytest

@@ -1,0 +1,110 @@
+{
+  "created": "2026-12-19T14:56:36",
+  "dataset": "AI4I 2020 Predictive Maintenance (UCI 601, CC BY 4.0, synthetic)",
+  "target": "Machine_failure",
+  "model": "XGBoost (tuned) inside a preprocessing Pipeline",
+  "best_params": {
+    "learning_rate": 0.1,
+    "max_depth": 5,
+    "n_estimators": 200
+  },
+  "feature_schema": {
+    "columns": [
+      "Type",
+      "Air_temperature_K",
+      "Process_temperature_K",
+      "Rotational_speed_rpm",
+      "Torque_Nm",
+      "Tool_wear_min",
+      "Temp_diff",
+      "Power"
+    ],
+    "raw_inputs": [
+      "Air_temperature_K",
+      "Process_temperature_K",
+      "Rotational_speed_rpm",
+      "Torque_Nm",
+      "Tool_wear_min"
+    ],
+    "categorical": [
+      "Type"
+    ],
+    "engineered": {
+      "Temp_diff": "Process_temperature_K - Air_temperature_K",
+      "Power": "Torque_Nm * Rotational_speed_rpm"
+    }
+  },
+  "categories": {
+    "Type": [
+      "H",
+      "L",
+      "M"
+    ]
+  },
+  "input_ranges": {
+    "Air_temperature_K": {
+      "min": 295.3,
+      "max": 304.5,
+      "median": 300.1
+    },
+    "Process_temperature_K": {
+      "min": 305.7,
+      "max": 313.8,
+      "median": 310.1
+    },
+    "Rotational_speed_rpm": {
+      "min": 1168.0,
+      "max": 2886.0,
+      "median": 1503.0
+    },
+    "Torque_Nm": {
+      "min": 3.8,
+      "max": 76.6,
+      "median": 40.1
+    },
+    "Tool_wear_min": {
+      "min": 0.0,
+      "max": 253.0,
+      "median": 107.0
+    }
+  },
+  "temp_diff_range": {
+    "min": 7.599999999999966,
+    "max": 12.100000000000023
+  },
+  "decision_threshold": 0.5,
+  "score_is_calibrated": false,
+  "cv_f1": 0.7899243476102477,
+  "test_metrics": {
+    "accuracy": 0.9865,
+    "precision": 0.7887323943661971,
+    "recall": 0.8235294117647058,
+    "f1": 0.8057553956834532,
+    "roc_auc": 0.9782684813055658,
+    "pr_auc": 0.862278836407333
+  },
+  "class_balance": {
+    "failure_rate_pct": 3.39,
+    "n_train": 8000,
+    "n_test": 2000
+  },
+  "global_importance": {
+    "Tool_wear_min": 2.3679287433624268,
+    "Power": 1.5544285774230957,
+    "Rotational_speed_rpm": 1.5001749992370605,
+    "Torque_Nm": 0.8345587253570557,
+    "Temp_diff": 0.6385266780853271,
+    "Process_temperature_K": 0.4533797800540924,
+    "Air_temperature_K": 0.434364914894104,
+    "Type_M": 0.10173322260379791,
+    "Type_L": 0.1005084216594696
+  },
+  "library_versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}
